@@ -1,0 +1,30 @@
+<nav [class.scrolled]="scrolled">
+  <a routerLink="/" class="logo">The Aura Visuals</a>
+
+  <ul class="nav-links">
+    <li><a (click)="go('about')">About</a></li>
+    <li><a (click)="go('work')">Work</a></li>
+    <li><a (click)="go('services')">Services</a></li>
+    <li><a (click)="go('contact')">Contact</a></li>
+    @if (user?.role === 'admin') { <li><a routerLink="/admin" class="admin-lnk">Admin ✦</a></li> }
+    @if (user) {
+      <li><button class="btn-out" (click)="logout()">Logout</button></li>
+    } @else {
+      <li><a routerLink="/login" class="btn-login">Login</a></li>
+    }
+  </ul>
+
+  <button class="burger" (click)="open=!open" [class.x]="open">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" [class.show]="open">
+  <a (click)="go('about')">About</a>
+  <a (click)="go('work')">Work</a>
+  <a (click)="go('services')">Services</a>
+  <a (click)="go('contact')">Contact</a>
+  @if (user?.role==='admin') { <a routerLink="/admin" (click)="open=false">Admin</a> }
+  @if (user) { <a (click)="logout()">Logout</a> }
+  @else      { <a routerLink="/login" (click)="open=false">Login</a> }
+</div>
