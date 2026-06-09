@@ -1,0 +1,230 @@
+<app-navbar></app-navbar>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">AURA</div>
+  <div class="hero-orb o1" [style.transform]="'translate('+orbX*.4+'px,'+orbY*.4+'px)'"></div>
+  <div class="hero-orb o2" [style.transform]="'translate('+orbX*.7+'px,'+orbY*.7+'px)'"></div>
+  <div class="hero-content fade-up container">
+    <p class="label">Graphic Design & Branding</p>
+    <h1 class="hero-title">Crafting brands<br/><em>that feel alive.</em></h1>
+    <p class="hero-sub">Visual identity, social media design &amp; full branding solutions — built with intention, delivered with elegance.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" (click)="go('work')">View Work</button>
+      <button class="btn-ghost"   (click)="go('services')">Services</button>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="section about-sec" id="about">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <p class="label">Who I Am</p>
+        <h2 class="heading">Design is how We<br/><em>think in colour.</em></h2>
+        <p class="sub" style="margin-bottom:1rem">Design is how we think in colour.
+
+We are Aura Visuals — a creative design studio run by 
+a passionate team of BSIT students based in Islamabad, 
+Pakistan. We specialise in brand identity, social media 
+design, and visual storytelling.
+</p>
+        <p class="sub">From moodboards to final mockups, We handle the full creative process — every color, every font, every pixel placed with purpose.</p>
+        <div class="stats-row">
+          <div class="stat"><span class="sn">3+</span><span class="sl">Years Exp.</span></div>
+          <div class="stat"><span class="sn">50+</span><span class="sl">Projects</span></div>
+          <div class="stat"><span class="sn">100%</span><span class="sl">Remote</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-card">
+          <div class="tool-row"><span>Canva Pro</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span></div>
+          <blockquote>"Every brand has a soul. My job is to find it and make it visible."</blockquote>
+          <p class="card-note">Microsoft Learn Ambassador — Air University</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MOODBOARD ══════════════ -->
+<section class="section mood-sec" id="moodboard">
+  <div class="container">
+    <p class="label">Creative Direction</p>
+    <h2 class="heading">The Mood<br/><em>Behind the Brand</em></h2>
+    <p class="sub" style="margin-bottom:2.5rem">Before any design begins, I build a mood — colors, textures, feelings.</p>
+    <div class="mood-tabs">
+      @for (m of moods; track m.label; let i = $index) {
+        <button [class.active]="activeMood===i" (click)="activeMood=i">{{m.emoji}} {{m.label}}</button>
+      }
+    </div>
+    <div class="mood-panel">
+      <div class="swatches">
+        @for (c of moods[activeMood].colors; track c) {
+          <div class="swatch" [style.background]="c"></div>
+        }
+      </div>
+      <div class="mood-info">
+        <p class="mood-font">{{ moods[activeMood].font }}</p>
+        <div class="mood-tags">
+          @for (t of moods[activeMood].tags; track t) { <span>{{t}}</span> }
+        </div>
+      </div>
+      //comments
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WORK ══════════════ -->
+<section class="section work-sec" id="work">
+  <div class="container">
+    <p class="label">Portfolio</p>
+    <h2 class="heading" style="margin-bottom:2rem">Selected<br/><em>Work &amp; Designs</em></h2>
+    <div class="filter-row">
+      @for (f of filters; track f) {
+        <button [class.active]="activeFilter===f" (click)="setFilter(f)">{{f | titlecase}}</button>
+      }
+    </div>
+    <div class="work-grid">
+      @for (w of filtered; track w.id) {
+        <div class="work-card" [style.background]="w.bg">
+          <div class="work-hover">
+            <span class="wtag">{{w.tag}}</span>
+            <h3>{{w.title}}</h3>
+            <p>{{w.desc}}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section class="section services-sec" id="services">
+  <div class="container">
+    <p class="label">What I Offer</p>
+    <h2 class="heading" style="margin-bottom:3rem">Services Built<br/><em>for Real Results</em></h2>
+    <div class="srv-grid">
+      <div class="srv-card featured">
+        <span class="srv-badge">Most Popular</span>
+        <div class="srv-icon">✦</div>
+        <h3>Full Brand Identity</h3>
+        <p>Moodboard → Logo → Color system → Typography → Brand guidelines.</p>
+        <ul><li>Logo (3 concepts)</li><li>Brand color palette</li><li>Font pairing system</li><li>Brand guidelines PDF</li></ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">◈</div>
+        <h3>Social Media Design</h3>
+        <p>Consistent, on-brand posts that stop the scroll.</p>
+        <ul><li>Feed post templates</li><li>Story templates</li><li>Highlight covers</li><li>Carousel designs</li></ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">◇</div>
+        <h3>Invitation Cards</h3>
+        <p>Elegant, custom cards for weddings, Nikah ceremonies, and events.</p>
+        <ul><li>Nikah &amp; wedding cards</li><li>Birthday invitations</li><li>Bilingual (Urdu + English)</li></ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">○</div>
+        <h3>Marketing Materials</h3>
+        <p>Banners, flyers, business cards — all matched to your brand.</p>
+        <ul><li>Business cards</li><li>Banners &amp; flyers</li><li>YouTube thumbnails</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="section contact-sec" id="contact">
+  <div class="container">
+    <div class="two-col contact-layout">
+      <!-- Left -->
+      <div>
+        <p class="label">Get In Touch</p>
+        <h2 class="heading">Ready to build<br/><em>something beautiful?</em></h2>
+        <p class="sub" style="margin-bottom:2rem">I'm available for remote projects worldwide.</p>
+        <a href="mailto:aqsa72264@gmail.com" class="clink">✉ aqsa72264&#64;gmail.com</a>
+
+        <!-- Reviews -->
+        <div class="reviews">
+          <p class="label" style="margin-top:2rem">Client Reviews</p>
+          @for (r of reviews; track r.name) {
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>"{{ r.text }}"</p>
+              <span>— {{ r.name }}, {{ r.role }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="form-box">
+        <h3>Send a Message</h3>
+        @if (formStatus === 'ok')  { <div class="alert-ok">✦ Message sent! I'll be in touch within 24 hours.</div> }
+        @if (formStatus === 'err') { <div class="alert-err">Something went wrong. Email me directly: aqsa72264&#64;gmail.com</div> }
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" formControlName="name" placeholder="Your full name" />
+            @if (f['name'].invalid && f['name'].touched) {
+              <div class="field-error">Name is required (min 2 characters).</div>
+            }
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" formControlName="email" placeholder="your@email.com" />
+            @if (f['email'].invalid && f['email'].touched) {
+              <div class="field-error">Please enter a valid email address.</div>
+            }
+          </div>
+          <div class="form-group">
+            <label>Phone (Optional)</label>
+            <input type="tel" formControlName="phone" placeholder="+92 300 0000000" />
+            @if (f['phone'].invalid && f['phone'].touched) {
+              <div class="field-error">Enter a valid phone number.</div>
+            }
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select formControlName="service">
+              <option value="">Select a service...</option>
+              <option>Full Brand Identity</option>
+              <option>Social Media Design</option>
+              <option>Invitation Cards</option>
+              <option>Marketing Materials</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Project Details *</label>
+            <textarea formControlName="message" rows="5" placeholder="Tell me about your project..."></textarea>
+            @if (f['message'].invalid && f['message'].touched) {
+              <div class="field-error">Please describe your project (min 10 characters).</div>
+            }
+          </div>
+          <button type="submit" class="btn-primary w-100" [disabled]="formStatus==='sending'">
+            {{ formStatus==='sending' ? 'Sending...' : 'Send Message ✦' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <span class="foot-logo">The Aura Visuals</span>
+    <div class="foot-links">
+      <a (click)="go('about')">About</a>
+      <a (click)="go('work')">Work</a>
+      <a (click)="go('services')">Services</a>
+      <a (click)="go('contact')">Contact</a>
+    </div>
+    <span class="foot-copy">© {{year}} Aqsa Bibi · Islamabad, Pakistan</span>
+  </div>
+</footer>
