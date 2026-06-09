@@ -1,0 +1,63 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="s-logo">The Aura Visuals</div>
+    <div class="s-user">
+      <div class="avatar">{{ auth.user?.name?.charAt(0) }}</div>
+      <div>
+        <div class="uname">{{ auth.user?.name }}</div>
+        <div class="urole">Administrator</div>
+      </div>
+    </div>
+    <nav>
+      <a class="nav-item active">📊 Dashboard</a>
+      <a class="nav-item" routerLink="/">🌐 View Site</a>
+    </nav>
+    <button class="log-out" (click)="logout()">← Logout</button>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <div class="top-bar">
+      <h1>Dashboard</h1>
+      <span class="date-lbl">{{ today | date:'MMMM d, yyyy' }}</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="s-card"><div class="sn">{{ stats.total }}</div><div class="sl">Total Inquiries</div></div>
+      <div class="s-card"><div class="sn">{{ stats.brand }}</div><div class="sl">Branding</div></div>
+      <div class="s-card"><div class="sn">{{ stats.social }}</div><div class="sl">Social Media</div></div>
+      <div class="s-card"><div class="sn">{{ stats.invite }}</div><div class="sl">Invitations</div></div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-box">
+      <div class="t-head">
+        <h2>Client Inquiries</h2>
+        @if (loading) { <span class="loading">Loading...</span> }
+      </div>
+      @if (!loading) {
+        <div class="t-scroll">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Email</th><th>Service</th><th>Message</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              @for (row of inquiries; track row._id; let i = $index) {
+                <tr>
+                  <td>{{ i+1 }}</td>
+                  <td><strong>{{ row.name }}</strong></td>
+                  <td><a [href]="'mailto:'+row.email">{{ row.email }}</a></td>
+                  <td><span class="badge">{{ row.service || 'General' }}</span></td>
+                  <td>{{ row.message | slice:0:55 }}...</td>
+                  <td>{{ row.createdAt | date:'MMM d' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </main>
+</div>
