@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg:        #FFF8F2;
+  --bg2:       #FDF3EC;
+  --dark:      #2A1A0E;
+  --rose:      #C2847A;
+  --rose-l:    #E8B4AE;
+  --gold:      #C9793A;
+  --blush:     #F9E8E0;
+  --muted:     #8A6A58;
+  --border:    rgba(194,132,122,0.2);
+  --shadow:    0 4px 30px rgba(42,26,14,0.08);
+  --serif:     'Cormorant Garamond', serif;
+  --sans:      'DM Sans', sans-serif;
+  --ease:      0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--dark); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.section { padding: 6rem 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.label   { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem; }
+.heading { font-family: var(--serif); font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 300; line-height: 1.1; color: var(--dark); }
+.heading em { font-style: italic; color: var(--rose); }
+.sub    { color: var(--muted); font-size: .95rem; margin-top: .8rem; }
+
+.btn-primary {
+  display: inline-block; padding: .85rem 2rem; background: var(--gold);
+  color: #fff; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--gold); cursor: pointer; font-family: var(--sans);
+  transition: var(--ease); border-radius: 2px;
+  &:hover { background: transparent; color: var(--gold); }
+}
+.btn-ghost {
+  display: inline-block; padding: .85rem 2rem; border: 1px solid var(--rose);
+  color: var(--rose); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; font-family: var(--sans); transition: var(--ease); border-radius: 2px;
+  &:hover { background: var(--rose); color: #fff; }
+}
+
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: .8rem 1rem; border: 1px solid var(--border);
+  background: var(--bg); font-family: var(--sans); font-size: .9rem;
+  color: var(--dark); border-radius: 3px; outline: none; transition: border-color .3s;
+  &:focus { border-color: var(--rose); }
+}
+.field-error { color: #e74c3c; font-size: .73rem; margin-top: .25rem; }
+.ng-invalid.ng-touched { border-color: #e74c3c !important; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp .7s ease forwards; }
