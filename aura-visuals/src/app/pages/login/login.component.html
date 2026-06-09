@@ -1,0 +1,58 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a routerLink="/" class="back">← Back to Site</a>
+    <div class="brand">The Aura Visuals</div>
+    <p class="auth-sub">{{ mode==='login' ? 'Welcome back — sign in.' : 'Create your account.' }}</p>
+
+    @if (err) { <div class="err-box">{{ err }}</div> }
+
+    @if (mode==='login') {
+      <div class="hint-box">
+        <strong>Demo:</strong><br>
+        Admin: admin&#64;auravisuals.com / admin123<br>
+        User: user&#64;auravisuals.com / user123
+      </div>
+      <form [formGroup]="lForm" (ngSubmit)="login()">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="you@example.com" />
+          @if (lf['email'].invalid && lf['email'].touched) { <div class="field-error">Valid email required.</div> }
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="••••••" />
+          @if (lf['password'].invalid && lf['password'].touched) { <div class="field-error">Min 6 characters.</div> }
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%">Sign In</button>
+      </form>
+      <p class="switch">No account? <a (click)="swap('reg')">Register</a></p>
+    }
+
+    @if (mode==='reg') {
+      <form [formGroup]="rForm" (ngSubmit)="register()">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" formControlName="name" placeholder="Your name" />
+          @if (rf['name'].invalid && rf['name'].touched) { <div class="field-error">Name required (min 2 chars).</div> }
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="you@example.com" />
+          @if (rf['email'].invalid && rf['email'].touched) { <div class="field-error">Valid email required.</div> }
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="Min 6 characters" />
+          @if (rf['password'].invalid && rf['password'].touched) { <div class="field-error">Min 6 characters.</div> }
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" formControlName="confirm" placeholder="Repeat password" />
+          @if (rForm.errors?.['mismatch'] && rf['confirm'].touched) { <div class="field-error">Passwords do not match.</div> }
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%">Create Account</button>
+      </form>
+      <p class="switch">Already registered? <a (click)="swap('login')">Sign In</a></p>
+    }
+  </div>
+</div>
